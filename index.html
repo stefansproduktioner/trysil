@@ -41,7 +41,7 @@
   <main>
     <section class="intro poster-panel">
       <p class="section-kicker">VÄLKOMMEN TILL</p>
-      <h2>FJÄLL, FLAIR<br>& FESTLIGA DAGAR</h2>
+      <h2>FJÄLL<br>& FESTLIGA DAGAR</h2>
       <p>En liten digital resebroschyr för gängets dagar i Trysil. Allt viktigt samlat på ett ställe – packa bilen och dra till fjälls!</p>
     </section>
 
@@ -61,23 +61,26 @@
       <div class="paper-card">
         <p class="tag">TRYSIL · PISTKARTA</p>
         <h3>Hitta dagens bästa åk</h3>
-        <p>Tryck på kartan för att öppna den stort. Nyp med två fingrar eller använd zoomknapparna för att kika närmare.</p>
-        <button class="map-open" id="openMap" aria-label="Öppna pistkartan i helskärm">
+                <button class="map-open" id="openMap" aria-label="Öppna pistkartan i helskärm">
           <img src="assets/pistkarta-trysil.webp" alt="Pistkarta över Trysil" class="map-thumb">
           <span class="map-hint">＋ ÖPPNA & ZOOMA KARTAN</span>
         </button>
-        <a class="text-link" href="https://www.skistar.com/sv/vara-skidorter/trysil/vinter-i-trysil/" target="_blank" rel="noopener">Mer om skidåkningen hos SkiStar ↗</a>
       </div>
       <section id="liftspel" class="lift-games">
         <div class="section-heading"><span>🎲</span><h2>Liftspel!</h2></div>
-        <p class="games-intro">Perfekt tidsfördriv på väg upp. Välj ett spel, tryck fram något nytt och låt liften göra resten.</p>
+        <p class="games-intro">Perfekt tidsfördriv på väg upp. Välj en kluring, fundera tillsammans och visa svaret när ni är redo.</p>
 
         <div class="paper-card game-card">
-          <p class="tag">SPELET 1 · SKRATTA TILLSAMMANS</p>
-          <h3>😂 Liftens skratt</h3>
-          <p class="game-instruction">Ett nytt skämt eller en kort historia att dra för liftkompisarna.</p>
-          <div class="game-prompt" id="jokePrompt" aria-live="polite">Varför tog skidåkaren med sig en stege till backen? För att komma till nästa nivå!</div>
-          <button class="button button-red game-button" id="nextJoke" type="button">🎲 Ett till skämt</button>
+          <p class="tag">SPELET 1 · TÄNK TILL</p>
+          <h3>🧩 Liftens kluringar</h3>
+          <p class="game-instruction">Läs gåtan högt. Fundera tillsammans och tryck på Visa svaret när ni tror att ni har löst den.</p>
+          <div class="game-progress" id="riddleProgress">Gåta 1 av 12</div>
+          <div class="game-prompt" id="riddlePrompt" aria-live="polite">Ju mer du tar bort från mig, desto större blir jag. Vad är jag?</div>
+          <div class="quiz-feedback" id="riddleAnswer" aria-live="polite">Svaret visas här när ni är redo.</div>
+          <div class="answer-buttons">
+            <button class="answer-button answer-yes" id="showRiddleAnswer" type="button">VISA SVAR</button>
+            <button class="answer-button answer-no" id="nextRiddle" type="button">NÄSTA GÅTA</button>
+          </div>
         </div>
 
         <div class="paper-card game-card">

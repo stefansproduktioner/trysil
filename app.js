@@ -65,23 +65,42 @@ updateCountdown();setInterval(updateCountdown,1000);
 
 
 // Liftspel – allt innehåll ligger lokalt i appen och fungerar offline.
-const jokes = [
-  "Varför tog skidåkaren med sig en stege till backen? För att komma till nästa nivå!",
-  "Vad kallar man en skidåkare som alltid kommer sist? En eftersläntare.",
-  "Varför är liftar så bra på att hålla hemligheter? De låter inget komma ner på marken.",
-  "Vad sa den ena skidan till den andra? Vi håller ihop i både med- och utförsbacke!",
-  "Varför gick skidåkaren till banken? Han ville växla till bättre glid.",
-  "Vad är skidåkarens favoritmusik? Slalom och rock!",
-  "Varför är snögubbar så dåliga på att ljuga? Man ser rakt igenom dem när det töar.",
-  "Vad sa pisten när skidåkaren ramlade? Det där var ett ganska dåligt fall.",
-  "Varför tog skidåkaren med en penna? För att kunna rita upp en riktigt bra åkning.",
-  "Vad får man om man korsar en snögubbe med en vampyr? Frostbett!",
-  "Varför är det så svårt att argumentera med en skidåkare? De glider alltid undan frågan.",
-  "Vad sa liftstolen till skidåkaren? Ta det lugnt, jag lyfter dig!"
+const riddles = [
+  {q:"Ju mer du tar bort från mig, desto större blir jag. Vad är jag?",a:"Ett hål."},
+  {q:"Vad blir blötare ju mer det torkar?",a:"En handduk."},
+  {q:"Jag har en hals men inget huvud. Jag har två armar men inga händer. Vad är jag?",a:"En skjorta."},
+  {q:"Vad kan resa jorden runt men ändå stanna i ett hörn?",a:"Ett frimärke."},
+  {q:"Jag har städer men inga hus. Jag har skogar men inga träd. Jag har vatten men inga fiskar. Vad är jag?",a:"En karta."},
+  {q:"Vad har ett öga men kan inte se?",a:"En nål."},
+  {q:"Jag följer dig överallt i solskenet, men försvinner när mörkret kommer. Vad är jag?",a:"En skugga."},
+  {q:"Vad kan du hålla utan att någonsin röra vid det?",a:"Ditt löfte."},
+  {q:"Jag har blad men är inget träd. Jag har rygg men inga ben. Vad är jag?",a:"En bok."},
+  {q:"Vilken månad har 28 dagar?",a:"Alla månader."},
+  {q:"Vad går upp och ner utan att själv flytta sig?",a:"En trappa."},
+  {q:"Ju mer det finns av mig, desto mindre kan du se. Vad är jag?",a:"Mörker eller dimma."}
 ];
+let riddleIndex = 0, riddleShown = false;
+function showRiddle() {
+  const item = riddles[riddleIndex];
+  document.getElementById('riddlePrompt').textContent = item.q;
+  document.getElementById('riddleProgress').textContent = `Gåta ${riddleIndex + 1} av ${riddles.length}`;
+  document.getElementById('riddleAnswer').textContent = 'Svaret visas här när ni är redo.';
+  document.getElementById('riddleAnswer').className = 'quiz-feedback';
+  riddleShown = false;
+}
+document.getElementById('showRiddleAnswer')?.addEventListener('click', () => {
+  if (riddleShown) return;
+  document.getElementById('riddleAnswer').textContent = `Svar: ${riddles[riddleIndex].a}`;
+  riddleShown = true;
+});
+document.getElementById('nextRiddle')?.addEventListener('click', () => {
+  riddleIndex = (riddleIndex + 1) % riddles.length;
+  showRiddle();
+});
+showRiddle();
 const yesNoQuestions = [
   {q:"Kan en isbjörn och en pingvin mötas naturligt ute i det vilda?",a:false,why:"Nej. Isbjörnar lever i Arktis och pingviner naturligt på södra halvklotet."},
-  {q:"Är vatten alltid tyngre än snö om man jämför samma volym?",a:true,why:"Ja, vanlig snö innehåller mycket luft och är därför oftast betydligt lättare än samma volym vatten."},
+  {q:"Är en liter lös nysnö normalt lättare än en liter vatten?",a:true,why:"Ja. Lös nysnö innehåller mycket luft och väger normalt mindre än samma volym vatten."},
   {q:"Kan blixten slå ner på samma plats två gånger?",a:true,why:"Ja! Höga byggnader och master kan träffas många gånger."},
   {q:"Har alla snöflingor exakt sex armar?",a:false,why:"Nej. Iskristaller kan ha flera olika former, även om sexsidig symmetri är vanlig."},
   {q:"Ligger Trysil i Sverige?",a:false,why:"Nej, Trysil ligger i Norge – nära svenska gränsen."},
@@ -91,8 +110,8 @@ const yesNoQuestions = [
   {q:"Är solen en stjärna?",a:true,why:"Ja. Solen är stjärnan i centrum av vårt solsystem."},
   {q:"Kan pingviner flyga?",a:false,why:"Nej, de är fåglar men deras vingar är anpassade för att simma."},
   {q:"Är Mount Everest världens högsta berg mätt från havsnivån?",a:true,why:"Ja, toppen ligger högst över havsnivån."},
-  {q:"Har människan fler än 200 ben som vuxen?",a:false,why:"Nej. En vuxen människa har vanligtvis 206 ben."},
-  {q:"Kan varmt vatten under vissa förhållanden frysa snabbare än kallt vatten?",a:true,why:"Ja, det så kallade Mpemba-fenomenet kan inträffa under vissa förhållanden."},
+  {q:"Har en vuxen människa fler än 200 ben?",a:true,why:"Ja! En vuxen människa har vanligtvis 206 ben."},
+  {q:"Kan man se norrsken från rymden?",a:true,why:"Ja. Norrsken kan observeras från rymden, bland annat av astronauter på den internationella rymdstationen."},
   {q:"Är Norge medlem i EU?",a:false,why:"Nej. Norge är med i EES och Schengen, men inte i EU."},
   {q:"Har en kamel tre ögonlock?",a:true,why:"Ja. Det tredje, genomskinliga ögonlocket hjälper till att skydda ögat mot sand."}
 ];
