@@ -113,6 +113,7 @@ const yesNoQuestions = [
   {q:"Har en vuxen människa fler än 200 ben?",a:true,why:"Ja! En vuxen människa har vanligtvis 206 ben."},
   {q:"Kan man se norrsken från rymden?",a:true,why:"Ja. Norrsken kan observeras från rymden, bland annat av astronauter på den internationella rymdstationen."},
   {q:"Är Norge medlem i EU?",a:false,why:"Nej. Norge är med i EES och Schengen, men inte i EU."},
+  {q:"Är lax på sushi en norsk export?",a:true,why:"Ja! Norrmännen hjälpte till att introducera lax som sushiråvara och göra laxsushi populärt i Japan."},
   {q:"Har en kamel tre ögonlock?",a:true,why:"Ja. Det tredje, genomskinliga ögonlocket hjälper till att skydda ögat mot sand."}
 ];
 const whoQuestions = [
