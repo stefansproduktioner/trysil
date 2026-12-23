@@ -63,50 +63,117 @@ function updateCountdown(){
 }
 updateCountdown();setInterval(updateCountdown,1000);
 
-// The route draw UI is intentionally a preview until a verified piste/lift graph exists.
-const drawButton=document.getElementById('drawTour');
-if(drawButton){
- drawButton.addEventListener('click',()=>{
-   const level=document.getElementById('difficulty').value;
-   const labels={all:'Alla nivåer',easy:'Grön / blå',red:'Röd',black:'Svart'};
-   const result=document.getElementById('tourResult');
-   result.innerHTML=`<div class="route-placeholder"><strong>🎿 Dagens tur är snart redo!</strong><b>Vald nivå:</b> ${labels[level]}<br><b>Start:</b> Høyfjellssenteret<br><b>Plan:</b> Två sammanhängande åk med ett liftsystem mellan.<p class="prototype-note">Vi håller tillbaka själva lottningen tills vi har verifierat vilka pister som faktiskt hänger ihop med liftarna. Då slipper ni få en omöjlig tur.</p></div>`;
- });
+
+// Liftspel – allt innehåll ligger lokalt i appen och fungerar offline.
+const jokes = [
+  "Varför tog skidåkaren med sig en stege till backen? För att komma till nästa nivå!",
+  "Vad kallar man en skidåkare som alltid kommer sist? En eftersläntare.",
+  "Varför är liftar så bra på att hålla hemligheter? De låter inget komma ner på marken.",
+  "Vad sa den ena skidan till den andra? Vi håller ihop i både med- och utförsbacke!",
+  "Varför gick skidåkaren till banken? Han ville växla till bättre glid.",
+  "Vad är skidåkarens favoritmusik? Slalom och rock!",
+  "Varför är snögubbar så dåliga på att ljuga? Man ser rakt igenom dem när det töar.",
+  "Vad sa pisten när skidåkaren ramlade? Det där var ett ganska dåligt fall.",
+  "Varför tog skidåkaren med en penna? För att kunna rita upp en riktigt bra åkning.",
+  "Vad får man om man korsar en snögubbe med en vampyr? Frostbett!",
+  "Varför är det så svårt att argumentera med en skidåkare? De glider alltid undan frågan.",
+  "Vad sa liftstolen till skidåkaren? Ta det lugnt, jag lyfter dig!"
+];
+const yesNoQuestions = [
+  {q:"Kan en isbjörn och en pingvin mötas naturligt ute i det vilda?",a:false,why:"Nej. Isbjörnar lever i Arktis och pingviner naturligt på södra halvklotet."},
+  {q:"Är vatten alltid tyngre än snö om man jämför samma volym?",a:true,why:"Ja, vanlig snö innehåller mycket luft och är därför oftast betydligt lättare än samma volym vatten."},
+  {q:"Kan blixten slå ner på samma plats två gånger?",a:true,why:"Ja! Höga byggnader och master kan träffas många gånger."},
+  {q:"Har alla snöflingor exakt sex armar?",a:false,why:"Nej. Iskristaller kan ha flera olika former, även om sexsidig symmetri är vanlig."},
+  {q:"Ligger Trysil i Sverige?",a:false,why:"Nej, Trysil ligger i Norge – nära svenska gränsen."},
+  {q:"Kan ljud färdas genom vakuum?",a:false,why:"Nej. Ljud behöver ett material, till exempel luft, vatten eller metall, att färdas genom."},
+  {q:"Är en kilometer längre än en engelsk mile?",a:false,why:"Nej. En engelsk mile är cirka 1,61 kilometer."},
+  {q:"Kan en bläckfisk smaka med sina armar?",a:true,why:"Ja! Bläckfiskens sugkoppar har känsel- och smakreceptorer."},
+  {q:"Är solen en stjärna?",a:true,why:"Ja. Solen är stjärnan i centrum av vårt solsystem."},
+  {q:"Kan pingviner flyga?",a:false,why:"Nej, de är fåglar men deras vingar är anpassade för att simma."},
+  {q:"Är Mount Everest världens högsta berg mätt från havsnivån?",a:true,why:"Ja, toppen ligger högst över havsnivån."},
+  {q:"Har människan fler än 200 ben som vuxen?",a:false,why:"Nej. En vuxen människa har vanligtvis 206 ben."},
+  {q:"Kan varmt vatten under vissa förhållanden frysa snabbare än kallt vatten?",a:true,why:"Ja, det så kallade Mpemba-fenomenet kan inträffa under vissa förhållanden."},
+  {q:"Är Norge medlem i EU?",a:false,why:"Nej. Norge är med i EES och Schengen, men inte i EU."},
+  {q:"Har en kamel tre ögonlock?",a:true,why:"Ja. Det tredje, genomskinliga ögonlocket hjälper till att skydda ögat mot sand."}
+];
+const whoQuestions = [
+  "Vem i gänget skulle kunna somna i liften?",
+  "Vem skulle mest sannolikt ta fel lift – och ändå låtsas att det var meningen?",
+  "Vem packar alldeles för mycket inför en skidresa?",
+  "Vem skulle klara sig längst utan mobil?",
+  "Vem tar den längsta pausen i värmestugan?",
+  "Vem säger ”sista åket” och åker fem gånger till?",
+  "Vem skulle bli kompis med hela liftkön?",
+  "Vem är mest tävlingsinriktad i backen?",
+  "Vem skulle råka beställa mat åt hela bordet?",
+  "Vem tar flest bilder men syns aldrig själv på dem?",
+  "Vem skulle kunna bli skidlärare efter en enda dag?",
+  "Vem har störst chans att glömma var bilen står?",
+  "Vem skulle först föreslå afterski?",
+  "Vem skulle prata mest om vädret?",
+  "Vem skulle överleva bäst en natt i en snödriva?",
+  "Vem skulle köpa dyrast souvenir i fjällbutiken?",
+  "Vem är bäst på att hitta genvägar – även när de inte finns?",
+  "Vem skulle börja sjunga högst i liften?"
+];
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
-let selectedPosition='top';
-document.querySelectorAll('.position-button').forEach(button=>button.addEventListener('click',()=>{
- selectedPosition=button.dataset.position;
- document.querySelectorAll('.position-button').forEach(b=>b.classList.toggle('selected',b===button));
-}));
-const toiletButton=document.getElementById('nearestToilet');
-if(toiletButton)toiletButton.addEventListener('click',()=>{
- const piste=document.getElementById('pisteNumber').value;
- const status=document.getElementById('homeStatus');
- status.textContent=piste?`Du har angett pist ${piste} (${selectedPosition==='top'?'toppen':'botten'}). Närmaste WC visas när pist- och toalettpositionerna har digitaliserats.`:'Skriv först in ett pistnummer.';
+function makeCycler(items) {
+  let deck = shuffled(items), index = 0;
+  return () => {
+    if (index >= deck.length) { deck = shuffled(items); index = 0; }
+    return deck[index++];
+  };
+}
+const nextJokeItem = makeCycler(jokes);
+const jokePrompt = document.getElementById('jokePrompt');
+document.getElementById('nextJoke')?.addEventListener('click', () => {
+  jokePrompt.textContent = nextJokeItem();
 });
 
-
-// Load the GeoJSON-derived vector network. Geometry is displayed faithfully; routing stays off until junctions and lift directions are verified.
-async function loadNetworkInventory(){
- const status=document.getElementById('networkStatus');
- try{
-  const response=await fetch('./assets/trysil-network.geojson');
-  if(!response.ok) throw new Error('network data unavailable');
-  const network=await response.json();
-  const pistes=network.features.filter(f=>f.kind==='piste');
-  const lifts=network.features.filter(f=>f.kind==='lift');
-  document.getElementById('pisteCount').textContent=pistes.length;
-  document.getElementById('liftCount').textContent=lifts.length;
-  document.getElementById('wcCount').textContent='—';
-  const all=network.features.flatMap(f=>f.coordinates);
-  const lons=all.map(p=>p[0]),lats=all.map(p=>p[1]);
-  const minX=Math.min(...lons),maxX=Math.max(...lons),minY=Math.min(...lats),maxY=Math.max(...lats);
-  const w=900,h=620,pad=18;
-  const project=p=>[pad+(p[0]-minX)/(maxX-minX)*(w-pad*2),h-pad-(p[1]-minY)/(maxY-minY)*(h-pad*2)];
-  const paths=network.features.map(f=>{const pts=f.coordinates.map(project).map(p=>p.join(',')).join(' ');const color=f.kind==='lift'?'#247e9b':'#d34f3e';const width=f.kind==='lift'?2.8:2.1;return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>`;}).join('');
-  document.getElementById('networkVisual').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Vektorkarta med ${pistes.length} pister och ${lifts.length} liftar">${paths}</svg>`;
-  const qa=network.qualityAudit;
-  status.textContent=`${pistes.length} pistlinjer och ${lifts.length} liftlinjer inlästa från GeoJSON. ${qa.pistePisteCrossingsForReview} möjliga pistkorsningar har identifierats för manuell kontroll. Nätet är ännu inte godkänt för ruttberäkning.`;
- }catch(error){status.textContent='Det digitala pist- och liftunderlaget kunde inte läsas in.';}
+let quizDeck = shuffled(yesNoQuestions), quizIndex = 0, quizAnswered = false, quizCorrect = 0, quizTotal = 0;
+const quizPrompt = document.getElementById('quizPrompt');
+const quizFeedback = document.getElementById('quizFeedback');
+const quizScore = document.getElementById('quizScore');
+const quizProgress = document.getElementById('quizProgress');
+const yesButton = document.getElementById('answerYes');
+const noButton = document.getElementById('answerNo');
+function showQuestion() {
+  if (quizIndex >= quizDeck.length) { quizDeck = shuffled(yesNoQuestions); quizIndex = 0; }
+  quizAnswered = false;
+  quizPrompt.textContent = quizDeck[quizIndex].q;
+  quizProgress.textContent = `Fråga ${quizIndex + 1} av ${quizDeck.length}`;
+  quizFeedback.textContent = 'Vad tror du?';
+  quizFeedback.className = 'quiz-feedback';
+  yesButton.disabled = false; noButton.disabled = false;
 }
-loadNetworkInventory();
+function answerQuestion(answer) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const item = quizDeck[quizIndex];
+  const correct = answer === item.a;
+  quizTotal++;
+  if (correct) quizCorrect++;
+  quizFeedback.textContent = `${correct ? '✓ Rätt!' : '✗ Inte riktigt!'} ${item.why}`;
+  quizFeedback.className = `quiz-feedback ${correct ? 'correct' : 'incorrect'}`;
+  quizScore.textContent = `Rätt: ${quizCorrect} av ${quizTotal}`;
+  yesButton.disabled = true; noButton.disabled = true;
+}
+yesButton?.addEventListener('click', () => answerQuestion(true));
+noButton?.addEventListener('click', () => answerQuestion(false));
+document.getElementById('nextQuestion')?.addEventListener('click', () => {
+  quizIndex++;
+  showQuestion();
+});
+showQuestion();
+
+const nextWho = makeCycler(whoQuestions);
+document.getElementById('nextWho')?.addEventListener('click', () => {
+  document.getElementById('whoPrompt').textContent = nextWho();
+});

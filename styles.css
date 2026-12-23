@@ -38,3 +38,34 @@
 .network-card .fine-print{font-size:.78rem;line-height:1.45;opacity:.85}
 
 .network-visual{width:100%;margin:12px 0 6px;background:#f8f0d9;border:2px solid #263d3b;border-radius:8px;overflow:hidden;aspect-ratio:1.35}.network-visual svg{display:block;width:100%;height:100%}.network-legend{display:flex;gap:18px;font-size:.78rem;font-weight:700}.network-legend span{display:flex;align-items:center;gap:6px}.network-legend i{display:inline-block;width:22px;height:4px;border-radius:3px}.legend-piste{background:#d34f3e}.legend-lift{background:#247e9b}
+
+/* Version 6: restored trip controls and road-trip wording */
+.difficulty-select{width:100%;min-height:46px;margin:6px 0 10px}
+input.difficulty-select{font-weight:600}
+.draw-button{display:block;width:100%;min-height:46px}
+.position-button{min-height:46px;cursor:pointer;font:800 12px 'DM Sans',sans-serif}
+.destination-choice button{min-height:44px}
+.tour-result:empty{display:none}
+#homeStatus .prototype-note,#tourResult .prototype-note{font-family:'DM Sans',sans-serif;font-style:normal}
+
+
+/* Liftspel – tre snabba offline-spel */
+.lift-games{max-width:720px;margin:34px auto 8px;padding:0 18px}
+.games-intro{margin:-5px 0 16px;color:#405b59;font-size:14px;line-height:1.5}
+.game-card{border-top:5px solid #f4df43}
+.game-card:nth-of-type(2){border-top-color:#168ba0}
+.game-card:nth-of-type(3){border-top-color:#d34f3e}
+.game-instruction{margin:0 0 12px;color:#526561}
+.game-prompt{margin:14px 0;padding:20px 16px;background:#fff3c8;border:2px dashed #d7b94b;color:#174b59;font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,4.5vw,23px);font-weight:700;line-height:1.35;text-align:center;border-radius:4px}
+.game-button{width:100%;min-height:48px;border:0;cursor:pointer;font:800 13px 'DM Sans',sans-serif}
+.game-progress{font-size:11px;font-weight:800;letter-spacing:1.3px;color:#c94c3e;text-transform:uppercase}
+.answer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer-button{min-height:58px;border:0;border-radius:3px;color:#fff;font:900 20px 'Oswald',sans-serif;letter-spacing:1px;cursor:pointer}
+.answer-yes{background:#168b70}.answer-no{background:#d34f3e}
+.answer-button:disabled{opacity:.55;cursor:default}
+.quiz-feedback{min-height:48px;margin-top:12px;padding:12px;background:#e9f0e9;color:#174b59;font-size:13px;line-height:1.45;border-radius:3px}
+.quiz-feedback.correct{background:#dff1e5;border-left:4px solid #168b70}
+.quiz-feedback.incorrect{background:#fae5dc;border-left:4px solid #d34f3e}
+.quiz-score{margin:10px 0;color:#526561;font-size:12px;font-weight:800;text-align:center}
+.text-button{display:block;margin:10px auto 0;padding:10px 14px;border:0;background:transparent;color:#168ba0;font:800 13px 'DM Sans',sans-serif;cursor:pointer}
+@media(min-width:650px){.lift-games{padding:0 18px}.game-card{padding:26px}}

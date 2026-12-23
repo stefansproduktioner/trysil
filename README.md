@@ -32,3 +32,16 @@ Allt innehåll ligger i `index.html`, `styles.css` och `app.js`. Webbplatsen är
 Kvalitetskontrollen har identifierat möjliga pist-pist-korsningar som behöver granskas. En preliminär graf med ändpunktskopplingar har skapats, men flera komponenter är fortfarande åtskilda. Liftarnas färdriktning och exakta topp-/dalstationer kan inte säkert härledas ur den här GeoJSON-filen ensam. Därför är automatisk ruttberäkning fortfarande avstängd; appen ska inte föreslå osäkra eller omöjliga turer. WC-punkter ingår inte i GeoJSON-underlaget och behöver geokodas separat.
 
 Källdata: SkiMap/OpenSkiMap och OpenStreetMap-bidragsgivare. Licens enligt källfilen: ODbL 1.0. Behåll attribution och licens vid vidarepublicering.
+
+
+## Version 6
+- Restored the two-run ski tour generator controls and the "Hitta hem!" interface.
+- Added cabin and nearest-WC destination actions, plus piste number and top/bottom selection.
+- These controls clearly indicate that route calculation remains disabled until real piste junctions, lift boarding/alighting points, and WC locations are verified.
+- Replaced the train-themed footer with road-trip wording.
+
+
+## Version 7 – Liftspel
+- Removed the unfinished ski-tour generator and Hitta hem route finder.
+- Added three offline games: Liftens skratt, Ja eller nej? (with score and explanations), and Vem i liften?
+- Game content is bundled in app.js and does not require mobile coverage.
