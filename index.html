@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#168ba0">
+  <meta name="description" content="Reseguide för Trysil 4–9 januari 2027. Boende, skidåkning, afterski och väder.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Trysil 2027 – Till fjälls!</title>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-sun sun-one"></div><div class="hero-sun sun-two"></div>
+    <p class="eyebrow">DEN STORA FJÄLLRESAN PRESENTERAR</p>
+    <h1>TRYSIL<br><span>2027</span></h1>
+    <div class="mountain-scene" aria-hidden="true">
+      <div class="peak peak-back"></div><div class="peak peak-front"></div>
+      <div class="skier skier-one">✦</div><div class="skier skier-two">✦</div>
+      <div class="snowline"></div>
+    </div>
+    <p class="hero-script">Nu drar vi till fjälls!</p>
+    <p class="hero-date">4–9 JANUARI 2027&nbsp; · &nbsp;FAGERÅSEN, NORGE</p>
+    <div class="hero-stamp">SKIDOR<br>• SOL •<br>SKÖNT HÄNG</div>
+  </header>
+
+  <nav class="quick-nav" aria-label="Snabblänkar">
+    <a href="#boende">Boende</a><a href="#skidakning">Skidåkning</a><a href="#afterski">Afterski</a><a href="#praktiskt">Praktiskt</a>
+  </nav>
+
+  <main>
+    <section class="intro poster-panel">
+      <p class="section-kicker">VÄLKOMMEN TILL</p>
+      <h2>FJÄLL, FLAIR<br>& FESTLIGA DAGAR</h2>
+      <p>En liten digital resebroschyr för gängets dagar i Trysil. Allt viktigt samlat på ett ställe – ta fram mobilen och kör!</p>
+    </section>
+
+    <section id="boende" class="content-section">
+      <div class="section-heading"><span>01</span><h2>Vår fjälllya</h2></div>
+      <div class="paper-card">
+        <p class="tag">BOENDE · FAGERÅSEN</p>
+        <h3>Timmerstuga med utsikt över Trysilfjellet</h3>
+        <p class="address">Fageråsen 1003<br>2420 Trysil, Norway</p>
+        <a class="button button-red" href="https://landfolk.com/sv/l/e582266b" target="_blank" rel="noopener">Se stugan hos Landfolk ↗</a>
+        <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Fager%C3%A5sen%201003%2C%202420%20Trysil%2C%20Norway" target="_blank" rel="noopener">Öppna adressen i Google Maps ↗</a>
+      </div>
+    </section>
+
+    <section id="skidakning" class="content-section">
+      <div class="section-heading"><span>02</span><h2>Ut i backen!</h2></div>
+      <div class="paper-card">
+        <p class="tag">TRYSIL · PISTKARTA</p>
+        <h3>Hitta dagens bästa åk</h3>
+        <p>Tryck på kartan för att öppna den stort. Nyp med två fingrar eller använd zoomknapparna för att kika närmare.</p>
+        <button class="map-open" id="openMap" aria-label="Öppna pistkartan i helskärm">
+          <img src="assets/pistkarta-trysil.webp" alt="Pistkarta över Trysil" class="map-thumb">
+          <span class="map-hint">＋ ÖPPNA & ZOOMA KARTAN</span>
+        </button>
+        <a class="text-link" href="https://www.skistar.com/sv/vara-skidorter/trysil/vinter-i-trysil/" target="_blank" rel="noopener">Mer om skidåkningen hos SkiStar ↗</a>
+      </div>
+      <div class="paper-card compact-card network-card">
+        <p class="tag">DIGITAL PIST- & LIFTKARTA</p>
+        <h3>Trysils skidnätverk</h3>
+        <p id="networkStatus">Läser in digitaliserade pist- och liftlinjer …</p>
+        <div class="network-visual" id="networkVisual" aria-label="Digitaliserade pist- och liftlinjer över Trysil"></div>
+        <div class="network-legend"><span><i class="legend-piste"></i> Pister</span><span><i class="legend-lift"></i> Liftar</span></div>
+        <div class="network-counts" aria-live="polite">
+          <span><strong id="pisteCount">—</strong><small>pistnummer</small></span>
+          <span><strong id="liftCount">—</strong><small>liftar</small></span>
+          <span><strong id="wcCount">—</strong><small>WC-områden</small></span>
+        </div>
+        <p class="fine-print">Linjerna är nu digitaliserade från GeoJSON. Korsningar, liftarnas riktning och på-/avstigningspunkter kvalitetssäkras separat innan appen aktiverar ruttförslag.</p>
+      </div>
+      <div class="paper-card compact-card">
+        <p class="tag">LÄNGDSPÅR</p>
+        <h3>Spårstatus & senaste preparering</h3>
+        <p>Kolla vilka spår som nyligen har preppats innan ni ger er ut.</p>
+        <a class="button button-blue" href="https://skiappen.no/10723?lat=61.29926&lng=12.24198&zoom=13" target="_blank" rel="noopener">Öppna Skiappen ↗</a>
+      </div>
+      <div class="paper-card compact-card">
+        <p class="tag">LIVE FRÅN FJÄLLET</p>
+        <h3>Webbkameror i Trysil</h3>
+        <p>Spana in snöläget och förhållandena i backarna.</p>
+        <a class="button button-blue" href="https://www.skistar.com/sv/vara-skidorter/trysil/vinter-i-trysil/vader-och-backar/webbkameror-trysil/" target="_blank" rel="noopener">Se webbkamerorna ↗</a>
+      </div>
+    </section>
+
+    <section class="song-section">
+      <div class="section-heading light-heading"><span>♫</span><h2>Resans theme song</h2></div>
+      <p class="song-title">Freddy Kalas – Pinne For Landet</p>
+      <div class="video-frame">
+        <iframe
+          id="themeSongPlayer"
+          src="https://www.youtube.com/embed/l6cFzCc7eRg?start=137&rel=0&playsinline=1"
+          title="Freddy Kalas – Pinne For Landet, start 2:17"
+          loading="eager"
+          referrerpolicy="origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <p class="fine-print">Om spelaren visar fel: öppna låten direkt på YouTube. Den länken fungerar även om inbäddning blockeras av webbläsaren.</p>
+      <a class="button button-blue" href="https://www.youtube.com/watch?v=l6cFzCc7eRg&t=137s" target="_blank" rel="noopener noreferrer">▶ Spela låten på YouTube ↗</a>
+    </section>
+
+    <section id="afterski" class="content-section">
+      <div class="section-heading"><span>03</span><h2>Efter skidåkningen</h2></div>
+      <div class="paper-card stabben-card">
+        <p class="tag">AFTERSKI · STABBEN</p>
+        <h3>Stabben Restaurant & Afterski</h3>
+        <p class="big-time">TOR–LÖR<br><strong>FRÅN KL. 15.00</strong></p>
+        <p>Samla gänget, byt pjäxor mot dansskor och runda av skiddagen med afterski.</p>
+        <a class="button button-red" href="https://www.trysil.com/bedrifter/skistar-lodge-trysil/stabben-restaurant--afterski/" target="_blank" rel="noopener">Mer om Stabben ↗</a>
+      </div>
+    </section>
+
+    <section id="praktiskt" class="content-section">
+      <div class="section-heading"><span>04</span><h2>Packa & fixa</h2></div>
+      <div class="paper-card">
+        <p class="tag">PACKLISTA FÖR VUXNA</p>
+        <h3>Har du fått med allt?</h3>
+        <p>Öppna den gemensamma packlistan och bocka av inför avresan.</p>
+        <a class="button button-blue" href="https://docs.google.com/document/d/1KnFSDNYmH3R32e7MxWjJ9p0fRWI98skZ2SqjFQU-JMk/edit?usp=drive_link" target="_blank" rel="noopener">Öppna packlistan ↗</a>
+      </div>
+    </section>
+
+    <section id="vader" class="weather-section">
+      <div class="section-heading light-heading"><span>05</span><h2>Väder på fjället</h2></div>
+      <p class="weather-subtitle">Trysil · 4–9 januari 2027</p>
+      <div id="weatherStatus" class="weather-status">Hämtar senaste tillgängliga prognos …</div>
+      <div id="weatherGrid" class="weather-grid" aria-live="polite"></div>
+      <p class="fine-print">Prognosen uppdateras när vädertjänsten har nya data. Prognoser långt fram i tiden är preliminära och kan ändras. Källa: Open-Meteo.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-script">Till fjälls på räls!</p>
+    <p>TRYSIL 2027 · 4–9 JANUARI</p>
+    <p class="footer-small">Gjord för snö under skidorna och gott humör i stugan.</p>
+  </footer>
+
+  <div class="map-modal" id="mapModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pistkarta över Trysil">
+    <div class="map-toolbar">
+      <strong>TRYSIL · PISTKARTA</strong>
+      <div class="map-controls">
+        <button id="zoomOut" aria-label="Zooma ut">−</button>
+        <button id="zoomIn" aria-label="Zooma in">＋</button>
+        <button id="resetZoom" aria-label="Återställ zoom">↺</button>
+        <button id="closeMap" aria-label="Stäng kartan">✕</button>
+      </div>
+    </div>
+    <div class="map-viewport" id="mapViewport">
+      <img id="zoomMap" src="assets/pistkarta-trysil.webp" alt="Stor pistkarta över Trysil">
+    </div>
+    <p class="map-modal-hint">Dra för att flytta · nyp för att zooma</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

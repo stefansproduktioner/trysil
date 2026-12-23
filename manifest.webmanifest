@@ -1,0 +1,17 @@
+{
+  "name": "Trysil 2027 – Till fjälls",
+  "short_name": "Trysil 2027",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#168ba0",
+  "theme_color": "#168ba0",
+  "description": "Reseguide för Trysil 4–9 januari 2027",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
