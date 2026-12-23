@@ -46,3 +46,8 @@ Källdata: SkiMap/OpenSkiMap och OpenStreetMap-bidragsgivare. Licens enligt käl
 - Added three offline games: Liftens skratt, Ja eller nej? (with score and explanations), and Vem i liften?
 - Game content is bundled in app.js and does not require mobile coverage.
 \n\n## Version 8 – Liftspel och textjusteringar\n- Ersatte skämtleken med 12 gåtor i Liftens kluringar.\n- Rättade ja/nej-frågan om vuxna människans 206 ben och uppdaterade två frågor för tydligare facit.\n- Tog bort den efterfrågade kartinstruktionen, SkiStar-länken och ordet FLAIR i huvudrubriken.\n
+
+## Version 14 – Liftspel
+- Lade till ett fjärde offline-spel: Norska ord – Vad betyder ordet?
+- Innehåller samtliga 16 godkända norska ord med svenska flervalsalternativ, facit och poängräkning.
+- Uppdaterade service worker-cacheversionen så att publicerade webbläsare hämtar den nya versionen.

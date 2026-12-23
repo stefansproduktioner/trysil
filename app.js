@@ -191,3 +191,70 @@ const nextWho = makeCycler(whoQuestions);
 document.getElementById('nextWho')?.addEventListener('click', () => {
   document.getElementById('whoPrompt').textContent = nextWho();
 });
+
+
+// Norska ord – översättningar, helt lokalt och tillgängligt offline.
+const norwegianWords = [
+  {word:"dugnad",answer:"Gemensamt frivilligt arbete",options:["Gemensamt frivilligt arbete","En liten stuga","En pratkvarn"]},
+  {word:"skravlebøtte",answer:"Pratkvarn",options:["Pratkvarn","En latmask","En dammråtta"]},
+  {word:"tørrpinn",answer:"Torrboll eller tråkmåns",options:["Torrboll eller tråkmåns","En slarver","En soffpotatis"]},
+  {word:"rar",answer:"Konstig eller underlig",options:["Konstig eller underlig","Snäll och omtänksam","Kissnödig"]},
+  {word:"slaraffenliv",answer:"Ett bekymmerslöst och behagligt liv",options:["Ett bekymmerslöst och behagligt liv","Gemensamt frivilligt arbete","En pratig person"]},
+  {word:"kjip",answer:"Tråkig, trist eller dålig",options:["Tråkig, trist eller dålig","Rolig och festlig","Väldigt hungrig"]},
+  {word:"fjompenisse",answer:"En fånig eller löjlig person",options:["En fånig eller löjlig person","En liten teknisk pryl","En grodyngel"]},
+  {word:"lømmel",answer:"En slyngel eller odåga",options:["En slyngel eller odåga","En snäll granne","En farthinder"]},
+  {word:"hytte",answer:"Stuga",options:["Stuga","Dammråtta","Snabel-a"]},
+  {word:"rumpetroll",answer:"Grodyngel",options:["Grodyngel","Soffpotatis","En slarver"]},
+  {word:"fartsdump",answer:"Farthinder",options:["Farthinder","En pratkvarn","Ett bekymmerslöst liv"]},
+  {word:"sofagris",answer:"Soffpotatis",options:["Soffpotatis","En slyngel","En torrboll"]},
+  {word:"latsabb",answer:"Latmask",options:["Latmask","Dammråtta","Snabel-a"]},
+  {word:"tissetrengt",answer:"Kissnödig",options:["Kissnödig","Tråkig eller trist","En liten stuga"]},
+  {word:"alfakrøll",answer:"Snabel-a (@)",options:["Snabel-a (@)","En grodyngel","En farthinder"]},
+  {word:"slabbedask",answer:"Slarver eller slusk",options:["Slarver eller slusk","En pratkvarn","Ett bekymmerslöst liv"]}
+];
+let wordDeck = shuffled(norwegianWords), wordIndex = 0, wordAnswered = false, wordCorrect = 0, wordTotal = 0;
+const wordPrompt = document.getElementById('wordPrompt');
+const wordOptions = document.getElementById('wordOptions');
+const wordFeedback = document.getElementById('wordFeedback');
+const wordScore = document.getElementById('wordScore');
+const wordProgress = document.getElementById('wordProgress');
+function showWordQuestion() {
+  if (!wordPrompt || !wordOptions) return;
+  if (wordIndex >= wordDeck.length) { wordDeck = shuffled(norwegianWords); wordIndex = 0; }
+  wordAnswered = false;
+  const item = wordDeck[wordIndex];
+  wordPrompt.textContent = `Vad betyder «${item.word}»?`;
+  wordProgress.textContent = `Ord ${wordIndex + 1} av ${wordDeck.length}`;
+  wordFeedback.textContent = 'Välj ett svar!';
+  wordFeedback.className = 'quiz-feedback';
+  wordOptions.replaceChildren();
+  shuffled(item.options).forEach(option => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'answer-button answer-no';
+    button.textContent = option;
+    button.addEventListener('click', () => answerWord(option, button));
+    wordOptions.appendChild(button);
+  });
+}
+function answerWord(answer, selectedButton) {
+  if (wordAnswered) return;
+  wordAnswered = true;
+  const item = wordDeck[wordIndex];
+  const correct = answer === item.answer;
+  wordTotal++;
+  if (correct) wordCorrect++;
+  [...wordOptions.querySelectorAll('button')].forEach(button => {
+    button.disabled = true;
+    if (button.textContent === item.answer) button.classList.add('correct-choice');
+  });
+  if (!correct) selectedButton.classList.add('incorrect-choice');
+  wordFeedback.textContent = correct ? `✓ Rätt! ${item.word} betyder ${item.answer.toLowerCase()}.` : `✗ Inte riktigt! ${item.word} betyder ${item.answer.toLowerCase()}.`;
+  wordFeedback.className = `quiz-feedback ${correct ? 'correct' : 'incorrect'}`;
+  wordScore.textContent = `Rätt: ${wordCorrect} av ${wordTotal}`;
+}
+document.getElementById('nextWord')?.addEventListener('click', () => {
+  wordIndex++;
+  showWordQuestion();
+});
+showWordQuestion();
