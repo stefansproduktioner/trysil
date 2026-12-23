@@ -150,12 +150,6 @@ function makeCycler(items) {
     return deck[index++];
   };
 }
-const nextJokeItem = makeCycler(jokes);
-const jokePrompt = document.getElementById('jokePrompt');
-document.getElementById('nextJoke')?.addEventListener('click', () => {
-  jokePrompt.textContent = nextJokeItem();
-});
-
 let quizDeck = shuffled(yesNoQuestions), quizIndex = 0, quizAnswered = false, quizCorrect = 0, quizTotal = 0;
 const quizPrompt = document.getElementById('quizPrompt');
 const quizFeedback = document.getElementById('quizFeedback');
